@@ -48,6 +48,12 @@ jobs:
           # eines oeffentlichen Repos kann jeder lesen.
           [ -n "$ACCESS" ] && echo "::add-mask::$ACCESS"
           [ -n "$NEW_REFRESH" ] && echo "::add-mask::$NEW_REFRESH"
+          # Bei Fehlschlag nur Wahoos Fehlercode loggen (enthaelt keinen Token),
+          # damit die Ursache im Log steht (invalid_grant, Ausfall, ...).
+          if [ -z "$ACCESS" ]; then
+            ERR=$(echo "$RESPONSE" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('error','?'), '-', d.get('error_description',''))" 2>/dev/null || echo "keine JSON-Antwort")
+            echo "::warning::Wahoo-Refresh fehlgeschlagen: $ERR. Kette tot? Dann Wahoo Reauth (CLAUDE.md, Token-Ketten)."
+          fi
           echo "wahoo_access=$ACCESS" >> $GITHUB_OUTPUT
           echo "WAHOO_NEW_REFRESH=$NEW_REFRESH" >> $GITHUB_ENV
 
@@ -60,20 +66,21 @@ jobs:
         continue-on-error: true
         run: |
           # Wahoo hat den alten Token beim Refresh schon verbraucht, der neue
-          # MUSS gespeichert werden. Ein einzelner GitHub-503 auf die Secrets-API
-          # hat die Kette am 17.08. getoetet. Deshalb mehrere Versuche mit
-          # Backoff, bevor wir aufgeben.
-          ok=""
-          for i in 1 2 3 4 5; do
+          # MUSS gespeichert werden. GitHub-Fehler auf die Secrets-API haben die
+          # Kette zweimal getoetet: 17.08. (503) und 25.11. (500, 5 Versuche in
+          # 50 s alle gescheitert). Deshalb ~6 min Backoff. Unbedenklich, weil
+          # die concurrency-Gruppe Laeufe serialisiert: der naechste wartet.
+          ok=""; n=0
+          for w in 5 10 20 30 60 60 60 60 60 0; do
+            n=$((n+1))
             if gh secret set WAHOO_REFRESH_TOKEN --body "$WAHOO_NEW_REFRESH"; then
-              echo "Wahoo Refresh-Token rotiert und gespeichert (Versuch $i)."
+              echo "Wahoo Refresh-Token rotiert und gespeichert (Versuch $n)."
               ok=1; break
             fi
-            echo "Speichern fehlgeschlagen (Versuch $i/5), warte $((i*3))s ..."
-            sleep $((i*3))
+            [ "$w" -gt 0 ] && { echo "Speichern fehlgeschlagen (Versuch $n/10), warte ${w}s ..."; sleep $w; }
           done
           if [ -z "$ok" ]; then
-            echo "::warning::Wahoo Refresh-Token konnte nach 5 Versuchen NICHT gespeichert werden (GitHub Secrets API down? PAT-Scope secrets:write?). Die Token-Kette droht beim naechsten Lauf zu brechen."
+            echo "::warning::Wahoo Refresh-Token konnte nach 10 Versuchen (~6 min) NICHT gespeichert werden (GitHub Secrets API down? PAT-Scope secrets:write?). Die Token-Kette bricht beim naechsten Lauf."
           fi
         env:
           GH_TOKEN: ${{ secrets.GH_PAT }}
