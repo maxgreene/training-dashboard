@@ -28,6 +28,10 @@ Nachfragen statt zurücksetzen.
   `scripts/analyze_activities.py`, die Workflows), wo ein Fehler das Dashboard
   oder die stündliche Automatik lahmlegt.
 - Im Zweifel kurz fragen, statt blind auf `main` zu pushen.
+- **Merge-Freigabe (Wolf, 29.11.2026: "Merge auch immer alles"):** Claude
+  merged seine PRs selbst, auch Pipeline und Workflows. Sorgfalt bleibt:
+  vorher lokal testen (YAML, `bash -n`, Testlauf wo möglich) und nach dem
+  Merge den nächsten Lauf prüfen.
 
 **Diese CLAUDE.md immer mitpflegen.** Bei jeder relevanten Änderung (neue
 Skripte, geänderte Pipeline, neue Kennzahlen, geänderte Konventionen) die
