@@ -396,9 +396,14 @@ gescheitert: der neue Token ging verloren, der alte war beim Refresh schon
 verbraucht, nächster Lauf `invalid_grant`, Wahoo tot für ~2,5 Tage. Also kein
 Wahoo-Ablauf, kein PAT-Scope, sondern ein einzelner API-Blip. Fix: `gh secret
 set` läuft jetzt in einer **Retry-Schleife (5x mit Backoff)**, ein transienter
-503 killt die Kette nicht mehr. Erst wenn alle 5 scheitern, kommt die
-`::warning::` "nach 5 Versuchen NICHT gespeichert" ins Log. Bei Dauerproblem den
-GH_PAT-Scope (`secrets:write`) prüfen.
+503 killt die Kette nicht mehr. **Zweiter Tod am 25.11.2026 16:15:** fünf
+Versuche in 50 s, alle `HTTP 500` von der Secrets-API, Kette tot bis zur
+Neu-Autorisierung (Wahoo-Fahrten ab 25.11. fehlten, Wolf merkte es am 29.11.).
+Seitdem **10 Versuche über ~6 min** (5/10/20/30/60 s …). Unbedenklich, weil die
+`concurrency`-Gruppe die Läufe serialisiert. Erst wenn alle scheitern, kommt die
+`::warning::` ins Log. Zusätzlich loggt der Refresh-Schritt bei Fehlschlag Wahoos
+Fehlercode (`invalid_grant` o. Ä., kein Token), vorher stand die Ursache nirgends.
+Bei Dauerproblem den GH_PAT-Scope (`secrets:write`) prüfen.
 
 **Tokens maskieren (Leck bis 11/2026).** Der Refresh-Schritt schrieb Access- und
 Refresh-Token per `$GITHUB_OUTPUT`/`$GITHUB_ENV` weiter, ohne `::add-mask::`.
