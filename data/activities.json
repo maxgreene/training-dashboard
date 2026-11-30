@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T23:45:43.442310+00:00",
+  "updated_at": "2026-11-30T00:01:08.006199+00:00",
   "analysis_version": 17,
   "athlete": {
     "id": 13589996,
@@ -13,7 +13,7 @@
     "recent_count": 352,
     "recent_hours": 245.0
   },
-  "wahoo_skipped": true,
+  "wahoo_skipped": false,
   "activities": [
     {
       "id": "wahoo_519618588",
