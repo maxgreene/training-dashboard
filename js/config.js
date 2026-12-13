@@ -103,6 +103,19 @@ const CFG = {
         Sa: { commutes: 0, slot: 'long_easy' },
         So: { commutes: 0, slot: 'long_alt' },
       } },
+      // Phase 1 Fundament (Wochen-Check 13.12.): die zwei Z2-Rollen wurden in
+      // Phase 0 praktisch nie gefahren, die Commutes immer. Darum EINE
+      // Qualitäts-Rolle (Sweet Spot, der FTP-Hebel) statt zwei lockerer,
+      // Kraft 2x (Mo/Do), Soll 380 statt 420 min (−10 %).
+      { from: '2026-12-14', template: {
+        Mo: { commutes: 2, slot: 'kraft' },
+        Di: { commutes: 2, slot: 'yoga' },
+        Mi: { commutes: 2, slot: 'rolleSS' },
+        Do: { commutes: 2, slot: 'kraft' },
+        Fr: { commutes: 2, slot: null },
+        Sa: { commutes: 0, slot: 'long_easy' },
+        So: { commutes: 0, slot: 'long_alt' },
+      } },
     ],
 
     // Blockstruktur: nach buildWeeks Aufbauwochen eine Entlastungswoche.
@@ -122,6 +135,9 @@ const CFG = {
       '2026-11-23': { deload: false, label: 'Phase 0 · Reha + Routine' },
       '2026-11-30': { deload: false, label: 'Phase 0 · Reha + Routine' },
       '2026-12-07': { deload: false, label: 'Phase 0 · Reha + Routine' },
+      '2026-12-14': { deload: false, label: 'Phase 1 · Fundament · Rampe Mi' },
+      '2026-12-21': { deload: false, label: 'Phase 1 · Fundament' },
+      '2026-12-28': { deload: false, label: 'Phase 1 · Fundament' },
     },
 
     // Intensitaets-Anteile vom AKTUELLEN FTP. Watt wird live gerechnet
@@ -146,6 +162,8 @@ const CFG = {
       kraft:    { type: 'kraft', habit: 'kraft', title: 'Kraft/Rumpf 25 min', desc: '18:15 · nur Physio-freigegebene Übungen · Bridge, Dead Bug, Bird Dog, Seitstütz, Rudern, Hängen' },
       rolleZ2:  { type: 'roll',  min: 50, title: 'Rolle locker 45–60 min', desc: '18:15 · Z2 · HF < 130 · keine Intervalle · schmerzfrei, sonst kürzer' },
       yoga:     { type: 'yoga',  habit: 'yoga', title: 'Yoga 30 min', desc: '18:15 · sanfte Mobilität · keine tiefen Hüft-/Hamstring-Dehnungen' },
+      // Phase 1
+      rolleSS:  { type: 'roll',  min: 60, title: 'Rolle Sweet Spot 60 min', desc: '18:15 · 2×15 min, ab Woche 2 3×15 min @ 88–94 % FTP · Ampel gelb/rot: nur Z2' },
       long_easy:{ type: 'aus',   min: 120, title: 'Ausfahrt 1,5–2,5 h', desc: 'Sa oder So · Ampel grün: flott bis Sweet Spot · gelb/rot: Z2, HF < 130' },
     },
 
