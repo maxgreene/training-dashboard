@@ -618,8 +618,14 @@ und HRV-Chart mit Tagestabelle). `loadModel`/`baseline` leben in `shared.js`.
   Wochen-Template, das alte `template` bleibt für die Historie) mit neuen
   Bausteinen `kraft`, `rolleZ2`, `yoga`, `long_easy` in `CFG.plan.units`
   (`type` steuert die Randfarbe `.p-part.t-*`). `plannedFor` nimmt jeden Slot,
-  der als Unit existiert. Phase 0 bis ~Mitte Dezember (Ende Physio), dann
-  Phase 1 als neues `templatePhases`-Element nachtragen.
+  der als Unit existiert. Phase 0 bis 13.12.
+- **Phase 1 Fundament ab 14.12.2026** (Wochen-Check 13.12.): Phase 0 zeigte,
+  dass die Commutes zuverlässig laufen (~3 h/Woche), die zwei Z2-Rollen und die
+  lange Fahrt aber fast nie. Deshalb eine Qualitäts-Rolle Mi (`rolleSS`, 2×15
+  bis 3×15 min Sweet Spot, 60 min) statt zwei lockerer, Kraft Mo und Do, Yoga
+  Di, Sa lang. Soll 380 statt 420 min (−10 %). Rampe 16.12. ersetzt den
+  Mittwoch. CTL lag am 13.12. bei 33,0 auf der Korridor-Unterkante, drei
+  Wochen fallend.
 - **RAD RACE ONE TWENTY, Sonthofen (Allgäu), ~12./13. Juni 2027.** Fernziel.
   Mannschafts-Bergzeitfahren (6,81 km / 340 Hm / ~5 %, 810-1090 m) plus danach
   120-km-Straßenrennen auf gesperrten Straßen, Team = 5 Mann (2 Bergziegen, 2
@@ -696,8 +702,8 @@ und HRV-Chart mit Tagestabelle). `loadModel`/`baseline` leben in `shared.js`.
 1. `plan.template` reicht nur für den aktuellen Block, weitere später.
 2. Online-Editieren (Fahrten löschen, Tests zuweisen) wurde geprüft und
    verworfen: GitHub Pages ist statisch und kann nicht ins Repo zurückschreiben.
-3. Phase 1 (ab Mitte Dezember) als neues `templatePhases`-Element nachtragen,
-   inklusive `min` für die neuen Einheiten.
+3. Phase 2 (ab ~04.01.2027, Schwelle) als neues `templatePhases`-Element
+   nachtragen. Phase 1 steht seit 13.12. (siehe Trainingskontext).
 
 ## Steuerung bis April (seit 18.11.2026)
 
