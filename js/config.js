@@ -135,9 +135,9 @@ const CFG = {
       '2026-11-23': { deload: false, label: 'Phase 0 · Reha + Routine' },
       '2026-11-30': { deload: false, label: 'Phase 0 · Reha + Routine' },
       '2026-12-07': { deload: false, label: 'Phase 0 · Reha + Routine' },
-      '2026-12-14': { deload: false, label: 'Phase 1 · Fundament · Rampe Mi' },
+      '2026-12-14': { deload: false, label: 'Phase 1 · Fundament' },
       '2026-12-21': { deload: false, label: 'Phase 1 · Fundament' },
-      '2026-12-28': { deload: false, label: 'Phase 1 · Fundament' },
+      '2026-12-28': { deload: false, label: 'Phase 1 · Fundament · Rampe Mo' },
     },
 
     // Intensitaets-Anteile vom AKTUELLEN FTP. Watt wird live gerechnet
@@ -339,8 +339,9 @@ const CFG = {
         protected: true },
 
       // Neustart 18.11.2026: Rampen als Meilensteine bis zum Ziel Ende April.
-      { date: '2026-12-16', type: 'test', min: 45, title: 'Rampentest · Ausgangswert',
-        desc: 'Rolle · nach der Physio, nur wenn schmerzfrei · Startpunkt Phase 1', protected: true },
+      // 16.12. fand nicht statt (nur Commutes), verlegt in die Feiertage (Wochen-Check 20.12.)
+      { date: '2026-12-28', type: 'test', min: 45, title: 'Rampentest · Ausgangswert',
+        desc: 'Rolle · nur wenn schmerzfrei und Ampel grün · Startpunkt Phase 1', protected: true },
       { date: '2027-01-27', type: 'test', min: 45, title: 'Rampentest',
         desc: 'Rolle · Zwischenstand nach dem ersten Schwellenblock', protected: true },
       { date: '2027-03-31', type: 'test', min: 45, title: 'Rampentest',
