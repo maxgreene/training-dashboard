@@ -552,7 +552,8 @@ und HRV-Chart mit Tagestabelle). `loadModel`/`baseline` leben in `shared.js`.
   Leistungsprofil in W/kg: Bestwert der letzten 28 Tage gegen Saisonbest seit
   `CFG.profile.since`, Gewicht aus dem Check-in-Trend, sonst `athlete.weight`.
   `testTimeline` setzt x-Labels in zwei Zeilen, kollidierende entfallen. Sparklines als SVG (Farben aus `CSSVAR`).
-- FTP-Ziel **300 W bis 30.04.2027**, Rampen 16.12., 27.01., 31.03., 28.04. als
+- FTP-Ziel **300 W bis 30.04.2027**, Rampen 28.12. (verlegt vom 16.12., der
+  ausfiel), 27.01., 31.03., 28.04. als
   `type:'test'`-Events.
 
 ## Trainingskontext
@@ -623,8 +624,8 @@ und HRV-Chart mit Tagestabelle). `loadModel`/`baseline` leben in `shared.js`.
   dass die Commutes zuverlässig laufen (~3 h/Woche), die zwei Z2-Rollen und die
   lange Fahrt aber fast nie. Deshalb eine Qualitäts-Rolle Mi (`rolleSS`, 2×15
   bis 3×15 min Sweet Spot, 60 min) statt zwei lockerer, Kraft Mo und Do, Yoga
-  Di, Sa lang. Soll 380 statt 420 min (−10 %). Rampe 16.12. ersetzt den
-  Mittwoch. CTL lag am 13.12. bei 33,0 auf der Korridor-Unterkante, drei
+  Di, Sa lang. Soll 380 statt 420 min (−10 %). Rampe 16.12. fiel aus (nur
+  Commutes), verlegt auf Mo 28.12. CTL lag am 13.12. bei 33,0 auf der Korridor-Unterkante, drei
   Wochen fallend.
 - **RAD RACE ONE TWENTY, Sonthofen (Allgäu), ~12./13. Juni 2027.** Fernziel.
   Mannschafts-Bergzeitfahren (6,81 km / 340 Hm / ~5 %, 810-1090 m) plus danach
