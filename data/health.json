@@ -1,14 +1,17 @@
 {
-  "updated_at": "2026-12-23T05:46:07.342590+00:00",
+  "updated_at": "2026-12-23T06:15:54.389055+00:00",
   "days": [
     {
       "date": "2026-12-23",
-      "sleep_score": null,
+      "sleep_score": 74,
       "resting_hr": 46,
       "resting_hr_7d": 46,
       "stress_avg": 18,
-      "bb_high": 77,
-      "bb_low": 35
+      "bb_high": 79,
+      "bb_low": 35,
+      "hrv": 38,
+      "hrv_status": "BALANCED",
+      "sleep_h": 6.2
     },
     {
       "date": "2026-12-22",
