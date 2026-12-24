@@ -1,23 +1,23 @@
 {
-  "updated_at": "2026-12-24T00:01:16.178457+00:00",
+  "updated_at": "2026-12-24T01:01:15.546493+00:00",
   "days": [
     {
       "date": "2026-12-24",
       "sleep_score": null,
-      "resting_hr": null,
-      "resting_hr_7d": null,
-      "stress_avg": null,
-      "bb_high": null,
-      "bb_low": null
+      "resting_hr": 50,
+      "resting_hr_7d": 46,
+      "stress_avg": 31,
+      "bb_high": 45,
+      "bb_low": 36
     },
     {
       "date": "2026-12-23",
       "sleep_score": 74,
       "resting_hr": 46,
       "resting_hr_7d": 46,
-      "stress_avg": 23,
+      "stress_avg": 24,
       "bb_high": 79,
-      "bb_low": 35,
+      "bb_low": 33,
       "hrv": 38,
       "hrv_status": "BALANCED",
       "sleep_h": 6.2
