@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T09:31:33.670179+00:00",
+  "updated_at": "2026-12-27T12:31:25.791921+00:00",
   "days": [
     {
       "date": "2026-12-27",
@@ -8,7 +8,7 @@
       "resting_hr_7d": 46,
       "stress_avg": 28,
       "bb_high": 73,
-      "bb_low": 55,
+      "bb_low": 50,
       "hrv": 37,
       "hrv_status": "UNBALANCED",
       "sleep_h": 4.4
